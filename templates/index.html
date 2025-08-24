@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old Forester Scraper</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #ffffff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 2em;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .scrape-button {
+            font-size: 1.1em;
+            font-weight: 500;
+            padding: 12px 25px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #007bff;
+            color: white;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .scrape-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .status {
+            margin-top: 30px;
+            min-height: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            animation: spin 1s linear infinite;
+            display: none; /* Hidden by default */
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .message {
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Event Scraper</h1>
+        <p>Click the button below to check for new Old Forester events and save them to your database.</p>
+        <button class="scrape-button" onclick="runScraper()">Check for New Events</button>
+        <div class="status">
+            <div class="loader" id="loader"></div>
+            <div class="message" id="message"></div>
+        </div>
+    </div>
+
+    <script>
+        async function runScraper() {
+            const messageDiv = document.getElementById('message');
+            const loader = document.getElementById('loader');
+
+            messageDiv.textContent = '';
+            loader.style.display = 'block';
+
+            try {
+                const response = await fetch('/scrape');
+                const result = await response.json();
+                messageDiv.textContent = `Success: ${result.message}`;
+            } catch (error) {
+                messageDiv.textContent = `Error: Could not connect to the server.`;
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
